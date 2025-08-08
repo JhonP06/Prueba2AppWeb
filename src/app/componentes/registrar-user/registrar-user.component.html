@@ -1,0 +1,64 @@
+
+<form class="max-w-sm mx-auto" [formGroup]="registroForm" (ngSubmit)="registrar()" >
+  <div class="mb-5">
+      <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre del usuario</label>
+      <input formControlName="nombre"  type="text" id="large-input" class="block w-full p-4 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <small id="nombre" class="form-text text-muted">Nombre del usuario.</small>
+    @if (registroForm.get('nombre')?.touched && registroForm.get('nombre')?.invalid) {
+        <span class="text-red-500 text-sm" >El Nombre es obligatorio</span>
+    }
+  </div>
+  <div class="mb-5">
+      <label for="base-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido del usuario</label>
+      <input formControlName="apellido"  type="text" id="base-input" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <small id="nombre" class="form-text text-muted">Apellido.</small>
+    @if (registroForm.get('apellido')?.touched && registroForm.get('apellido')?.invalid) {
+        <span class="text-red-500 text-sm" >El Apellido es obligatorio</span>
+    }
+  </div>
+  <div class="mb-5">
+      <label for="base-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Curso del usuario</label>
+      <input formControlName="curso"  type="text" id="base-input" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <small id="curso" class="form-text text-muted">Curso.</small>
+    @if (registroForm.get('curso')?.touched && registroForm.get('curso')?.invalid) {
+        <span class="text-red-500 text-sm" >El Curso es obligatorio</span>
+    }
+  </div>
+  <div>
+      <label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">E-mail</label>
+      <input formControlName="email"  type="text" id="small-input" class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <small id="nombre" class="form-text text-muted">Correo.</small>
+    @if (registroForm.get('email')?.touched && registroForm.get('email')?.invalid) {
+        <span class="text-red-500 text-sm" >El Correo es obligatorio</span>
+    }
+  </div>
+  <div>
+      <label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Contraseña</label>
+      <input formControlName="password"  type="password" id="small-input" class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <small id="nombre" class="form-text text-muted">Contraseña.</small>
+    @if (registroForm.get('password')?.touched && registroForm.get('password')?.invalid) {
+        <span class="text-red-500 text-sm" >La contraseña es obligatoria</span>
+    }
+  </div>
+  <div>
+      <label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Teléfono</label>
+      <input formControlName="telefono"  type="text" id="small-input" class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <small id="nombre" class="form-text text-muted">Teléfono.</small>
+    @if (registroForm.get('telefono')?.touched && registroForm.get('telefono')?.invalid) {
+        <span class="text-red-500 text-sm" >El Contacto es obligatorio</span>
+    }
+  </div><br>
+  <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Registrar</button>
+</form>
+
+@if (registroForm.get('curso')?.value) {
+    <div class="mt-5 p-4 bg-blue-100 rounded-lg">
+        <p class="text-lg font-semibold">Curso registrado:</p>
+        {{ registroForm.get('curso')?.value | curso }}
+        <p>Curso registrado: {{ registroForm.get('curso')?.value }}</p>
+    </div>
+    
+}
+<!---<div>
+        <p>Duración del curso: {{ curso.duracion | horas }}</p>
+    </div>-->>
